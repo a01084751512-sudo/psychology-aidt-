@@ -1,1 +1,1 @@
-# psychology-aidt-
+# index-aidt-
