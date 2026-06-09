@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심리학개론 AI 디지털 교과서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root {
+  --indigo-900:#1a1f4e; --indigo-800:#232a6e; --indigo-700:#2d3494;
+  --indigo-500:#4a54d4; --indigo-400:#6a75dc; --indigo-300:#8b94e8;
+  --indigo-200:#b5bcf0; --indigo-100:#dde0f9; --indigo-50:#f3f4fd;
+  --teal-700:#0d6b5e; --teal-500:#16a08a; --teal-300:#5dc9b5;
+  --teal-100:#b3e8e2; --teal-50:#edfaf8;
+  --amber-600:#b45309; --amber-400:#f59e0b; --amber-100:#fef3c7; --amber-50:#fffbeb;
+  --red-600:#dc2626; --red-100:#fee2e2; --red-50:#fef7f7;
+  --gray-900:#111827; --gray-800:#1f2937; --gray-700:#374151;
+  --gray-600:#4b5563; --gray-500:#6b7280; --gray-400:#9ca3af;
+  --gray-300:#d1d5db; --gray-200:#e5e7eb; --gray-100:#f3f4f6;
+  --gray-50:#f9fafb; --white:#ffffff;
+  --font-sans:'Noto Sans KR',system-ui,sans-serif;
+  --font-serif:'Noto Serif KR',serif;
+  --r-sm:6px; --r-md:10px; --r-lg:16px; --r-xl:24px;
+  --sh-sm:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+  --sh-md:0 4px 16px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);
+  --sh-lg:0 8px 32px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.05);
+  --sidebar-w:256px; --topbar-h:64px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--gray-50);color:var(--gray-900);line-height:1.65}
+button,input,select{font-family:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* ─── SHELL ─── */
+.shell{display:grid;grid-template-columns:var(--sidebar-w) 1fr;grid-template-rows:var(--topbar-h) 1fr;min-height:100vh}
+
+/* ─── SIDEBAR ─── */
+.sidebar{
+  grid-row:1/3;
+  background:var(--indigo-900);
+  display:flex;flex-direction:column;
+  height:100vh;position:sticky;top:0;overflow-y:auto;
+}
+.sidebar::-webkit-scrollbar{width:0}
+.sb-logo{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--indigo-500);border-radius:var(--r-sm);
+  padding:3px 8px;font-size:10px;font-weight:700;color:#fff;
+  letter-spacing:.5px;margin-bottom:8px
+}
+.sb-logo h1{font-family:var(--font-serif);font-size:15px;font-weight:600;color:#fff;line-height:1.5}
+.sb-logo p{font-size:11px;color:rgba(255,255,255,.38);margin-top:2px}
+
+/* 진도 요약 */
+.sb-progress{margin:12px 14px;background:rgba(255,255,255,.05);border-radius:var(--r-md);padding:12px 14px}
+.sb-progress .sp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.sb-progress .sp-label{font-size:11px;font-weight:600;color:rgba(255,255,255,.5)}
+.sb-progress .sp-pct{font-size:13px;font-weight:700;color:var(--teal-300)}
+.sb-progress .sp-bar{height:5px;background:rgba(255,255,255,.1);border-radius:3px}
+.sb-progress .sp-fill{height:5px;background:var(--teal-300);border-radius:3px;width:42%;transition:width .6s}
+.sb-progress .sp-sub{font-size:10px;color:rgba(255,255,255,.35);margin-top:5px}
+
+/* nav */
+.sb-nav{flex:1;padding:10px 10px 6px}
+.nav-label{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:rgba(255,255,255,.25);padding:12px 8px 4px}
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 10px;border-radius:var(--r-md);
+  font-size:13px;color:rgba(255,255,255,.55);
+  cursor:pointer;transition:all .15s;margin-bottom:1px;
+  border:1px solid transparent;
+}
+.nav-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9)}
+.nav-item.active{background:var(--indigo-500);color:#fff;font-weight:600;border-color:rgba(255,255,255,.1)}
+.nav-item .ni-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.nav-item .ni-badge{margin-left:auto;background:var(--teal-500);color:#fff;
+  font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px}
+.nav-item .ni-dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--teal-300);flex-shrink:0}
+
+/* chapter list */
+.ch-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:var(--r-md);
+  font-size:12px;color:rgba(255,255,255,.45);
+  cursor:pointer;transition:all .15s;margin-bottom:1px;
+}
+.ch-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8)}
+.ch-item.ch-active{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+.ch-item.ch-locked{opacity:.35;pointer-events:none}
+.ch-num{
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;flex-shrink:0;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.6)
+}
+.ch-item.ch-done .ch-num{background:var(--teal-500);color:#fff}
+.ch-item.ch-active .ch-num{background:var(--indigo-400);color:#fff}
+.ch-item .ch-pct{margin-left:auto;font-size:10px;color:rgba(255,255,255,.35)}
+
+/* sidebar footer */
+.sb-footer{padding:14px 18px;border-top:1px solid rgba(255,255,255,.07)}
+.sb-user{display:flex;align-items:center;gap:10px}
+.sb-avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--indigo-400),var(--teal-500));
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;flex-shrink:0
+}
+.sb-user-info .sb-uname{font-size:13px;font-weight:600;color:#fff}
+.sb-user-info .sb-urole{font-size:10px;color:rgba(255,255,255,.38)}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  background:var(--white);border-bottom:1px solid var(--gray-100);
+  display:flex;align-items:center;gap:12px;padding:0 28px;
+  position:sticky;top:0;z-index:20;box-shadow:var(--sh-sm);
+}
+.tb-bread{font-size:13px;color:var(--gray-500);display:flex;align-items:center;gap:6px}
+.tb-bread .tb-current{color:var(--gray-900);font-weight:600}
+.tb-bread .ti{font-size:14px}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.streak-pill{
+  display:flex;align-items:center;gap:5px;
+  background:var(--amber-50);border:1px solid var(--amber-100);
+  border-radius:20px;padding:5px 11px;
+  font-size:12px;font-weight:700;color:var(--amber-600)
+}
+.tb-icon-btn{
+  width:36px;height:36px;border-radius:var(--r-md);
+  border:1px solid var(--gray-200);background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gray-500);transition:all .15s;font-size:17px;
+}
+.tb-icon-btn:hover{background:var(--gray-50);color:var(--gray-700)}
+.tb-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:var(--r-md);
+  font-size:12px;font-weight:600;border:none;
+  background:var(--indigo-500);color:#fff;transition:all .15s;
+}
+.tb-btn:hover{background:var(--indigo-700)}
+.tb-btn .ti{font-size:15px}
+
+/* ─── MAIN ─── */
+.main{overflow-y:auto;height:calc(100vh - var(--topbar-h))}
+.page{display:none}
+.page.active{display:block;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ════════════ HOME PAGE ════════════ */
+.home-hero{
+  background:linear-gradient(130deg,var(--indigo-900) 0%,var(--indigo-700) 55%,var(--teal-700) 100%);
+  padding:36px 32px 32px;
+}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:28px}
+.hero-text .hero-greet{
+  font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--teal-300);margin-bottom:8px
+}
+.hero-text h2{
+  font-family:var(--font-serif);font-size:26px;font-weight:600;
+  color:#fff;line-height:1.4;margin-bottom:8px
+}
+.hero-text p{font-size:13px;color:rgba(255,255,255,.6)}
+.hero-cta{
+  padding:10px 20px;border-radius:var(--r-lg);
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  color:#fff;font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:7px;
+  cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;
+}
+.hero-cta:hover{background:rgba(255,255,255,.25)}
+.hero-cta .ti{font-size:16px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap}
+.h-stat{
+  background:rgba(255,255,255,.1);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);
+  padding:14px 18px;min-width:90px;flex:1;
+}
+.h-stat .hs-n{font-size:24px;font-weight:700;color:#fff;line-height:1.1}
+.h-stat .hs-l{font-size:11px;color:rgba(255,255,255,.5);margin-top:4px}
+
+/* home body */
+.home-body{padding:28px 32px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sec-head h3{font-size:15px;font-weight:700;color:var(--gray-900);display:flex;align-items:center;gap:7px}
+.sec-head h3 .ti{font-size:18px;color:var(--indigo-500)}
+.sec-head .see-all{font-size:12px;font-weight:600;color:var(--indigo-500);cursor:pointer;
+  display:flex;align-items:center;gap:3px}
+.sec-head .see-all:hover{color:var(--indigo-700)}
+
+/* AI coach */
+.coach-card{
+  background:#fff;border:1px solid var(--indigo-100);border-radius:var(--r-xl);
+  padding:20px 22px;margin-bottom:28px;display:flex;gap:14px;align-items:flex-start;
+  box-shadow:var(--sh-sm);
+}
+.coach-icon{
+  width:44px;height:44px;border-radius:var(--r-lg);flex-shrink:0;
+  background:linear-gradient(135deg,var(--indigo-500),var(--teal-500));
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.coach-body h4{font-size:13px;font-weight:700;color:var(--indigo-700);margin-bottom:5px;
+  display:flex;align-items:center;gap:6px}
+.coach-body h4 .ti{font-size:15px}
+.coach-body p{font-size:13px;color:var(--gray-600);line-height:1.75}
+.coach-body p strong{color:var(--gray-900);font-weight:700}
+.coach-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ca-btn{
+  display:flex;align-items:center;gap:5px;
+  padding:6px 13px;border-radius:20px;
+  font-size:12px;font-weight:600;border:1.5px solid var(--indigo-200);
+  background:var(--indigo-50);color:var(--indigo-700);
+  cursor:pointer;transition:all .15s;
+}
+.ca-btn:hover{background:var(--indigo-100);border-color:var(--indigo-300)}
+.ca-btn .ti{font-size:14px}
+
+/* stats row */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.stat-card{
+  background:#fff;border:1px solid var(--gray-100);border-radius:var(--r-lg);
+  padding:16px 18px;display:flex;align-items:center;gap:12px;
+  box-shadow:var(--sh-sm);transition:box-shadow .15s;
+}
+.stat-card:hover{box-shadow:var(--sh-md)}
+.stat-icon{
+  width:40px;height:40px;border-radius:var(--r-md);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.si-indigo{background:var(--indigo-50);color:var(--indigo-500)}
+.si-teal{background:var(--teal-50);color:var(--teal-700)}
+.si-amber{background:var(--amber-50);color:var(--amber-600)}
+.si-red{background:var(--red-50);color:var(--red-600)}
+.stat-info .sv{font-size:20px;font-weight:700;color:var(--gray-900)}
+.stat-info .sl{font-size:11px;color:var(--gray-500);margin-top:2px}
+
+/* chapter grid */
+.ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.chg-card{
+  background:#fff;border:1px solid var(--gray-100);border-radius:var(--r-xl);
+  padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;
+  box-shadow:var(--sh-sm);
+}
+.chg-card:hover{box-shadow:var(--sh-md);transform:translateY(-2px);border-color:var(--indigo-100)}
+.chg-card.current{border-color:var(--indigo-300);background:var(--indigo-50)}
+.chg-card.locked{opacity:.55;pointer-events:none}
+.chg-badge{
+  position:absolute;top:16px;right:16px;
+  font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;
+}
+.bd-done{background:var(--teal-50);color:var(--teal-700)}
+.bd-cur{background:var(--indigo-100);color:var(--indigo-700)}
+.bd-lock{background:var(--gray-100);color:var(--gray-500)}
+.chg-num{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--gray-400);margin-bottom:10px}
+.chg-icon{width:40px;height:40px;border-radius:var(--r-md);
+  display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.chg-title{font-size:14px;font-weight:700;color:var(--gray-900);margin-bottom:4px}
+.chg-desc{font-size:12px;color:var(--gray-500);line-height:1.5;margin-bottom:14px}
+.chg-prog-bar{height:4px;background:var(--gray-100);border-radius:2px}
+.chg-prog-fill{height:4px;border-radius:2px;transition:width .6s}
+.chg-prog-label{display:flex;justify-content:space-between;margin-top:5px;
+  font-size:11px;color:var(--gray-400)}
+
+/* ════════════ LEARN PAGE ════════════ */
+.learn-wrap{display:grid;grid-template-columns:1fr 296px;height:calc(100vh - var(--topbar-h))}
+.learn-main{padding:28px 32px;overflow-y:auto}
+.learn-sidebar{background:#fff;border-left:1px solid var(--gray-100);padding:22px 18px;overflow-y:auto}
+
+/* chapter header */
+.ch-hdr .ch-eyebrow{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--indigo-400);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.ch-hdr h1{font-family:var(--font-serif);font-size:25px;font-weight:600;
+  color:var(--gray-900);line-height:1.35;margin-bottom:10px}
+.ch-meta{display:flex;gap:16px;flex-wrap:wrap}
+.ch-meta .cm-item{display:flex;align-items:center;gap:5px;
+  font-size:12px;color:var(--gray-500);background:var(--gray-100);
+  padding:4px 10px;border-radius:20px}
+.ch-meta .cm-item .ti{font-size:14px}
+
+/* bloom bar */
+.bloom-bar{
+  background:#fff;border:1px solid var(--gray-100);border-radius:var(--r-lg);
+  padding:14px 18px;margin:18px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  box-shadow:var(--sh-sm);
+}
+.bloom-bar .bb-label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--gray-400);margin-right:4px}
+.bloom-step{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;
+  background:var(--gray-100);color:var(--gray-400);border:1.5px solid transparent}
+.bloom-step.bs-done{background:var(--teal-50);color:var(--teal-700);border-color:var(--teal-100)}
+.bloom-step.bs-cur{background:var(--indigo-100);color:var(--indigo-700);border-color:var(--indigo-300)}
+.bloom-arrow{color:var(--gray-300);font-size:14px;flex-shrink:0}
+
+/* concept section */
+.concept-sec{margin-bottom:28px}
+.concept-sec>h2{
+  font-size:17px;font-weight:700;color:var(--gray-900);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.cs-num{
+  width:26px;height:26px;border-radius:50%;background:var(--indigo-500);
+  color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.concept-card{
+  background:#fff;border:1px solid var(--gray-100);border-radius:var(--r-xl);
+  padding:22px 24px;box-shadow:var(--sh-sm);
+}
+.concept-card p{font-size:14px;color:var(--gray-700);line-height:1.8;margin-bottom:14px}
+.concept-card p:last-child{margin-bottom:0}
+
+.key-box{
+  border-left:3px solid var(--indigo-400);border-radius:0 var(--r-md) var(--r-md) 0;
+  background:var(--indigo-50);padding:13px 16px;margin:14px 0;
+  font-size:13px;color:var(--indigo-900);line-height:1.75;
+}
+.key-box strong{color:var(--indigo-700)}
+.warn-box{border-left-color:var(--amber-400);background:var(--amber-50);color:var(--amber-600)}
+.warn-box strong{color:var(--amber-600)}
+
+.stage-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.stage{border-radius:var(--r-md);padding:13px 15px}
+.stage .st-title{font-size:12px;font-weight:700;margin-bottom:5px}
+.stage .st-desc{font-size:12px;line-height:1.55;opacity:.85}
+.st-indigo{background:var(--indigo-50);color:var(--indigo-800)}
+.st-teal{background:var(--teal-50);color:var(--teal-700)}
+.st-amber{background:var(--amber-50);color:var(--amber-600)}
+.st-red{background:var(--red-50);color:#991b1b}
+
+.term{border-bottom:1.5px dashed var(--indigo-300);color:var(--indigo-600);
+  cursor:help;font-weight:600;position:relative}
+
+/* learn sidebar */
+.ls-sec{margin-bottom:20px}
+.ls-sec-title{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--gray-400);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.ls-sec-title .ti{font-size:13px}
+
+.ai-hint-box{
+  background:var(--indigo-50);border:1px solid var(--indigo-100);border-radius:var(--r-md);
+  padding:12px 14px;margin-bottom:12px;
+}
+.ai-hint-box .ahb-head{font-size:11px;font-weight:700;color:var(--indigo-700);
+  display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.ai-hint-box .ahb-head .ti{font-size:14px}
+.ai-hint-box p{font-size:12px;color:var(--indigo-900);line-height:1.65}
+
+.assist-btn{
+  width:100%;display:flex;align-items:center;gap:9px;
+  padding:9px 12px;background:#fff;border:1px solid var(--gray-200);
+  border-radius:var(--r-md);font-size:12px;font-weight:500;
+  color:var(--gray-700);cursor:pointer;transition:all .15s;
+  margin-bottom:6px;text-align:left;
+}
+.assist-btn:hover{background:var(--indigo-50);border-color:var(--indigo-200);color:var(--indigo-700)}
+.assist-btn .ti{font-size:15px;color:var(--indigo-400);flex-shrink:0}
+
+.meter-row{margin-bottom:10px}
+.meter-row .mr-label{display:flex;justify-content:space-between;font-size:11px;
+  color:var(--gray-600);margin-bottom:5px}
+.meter-row .mr-label span:last-child{font-weight:700;color:var(--gray-900)}
+.meter-track{height:6px;background:var(--gray-100);border-radius:3px}
+.meter-fill{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--indigo-400),var(--teal-500))}
+
+.xai-mini{
+  background:var(--gray-50);border:1px dashed var(--gray-200);border-radius:var(--r-md);
+  padding:10px 12px;margin-top:8px;
+}
+.xai-mini .xm-label{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--gray-400);margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.xai-mini .xm-label .ti{font-size:12px}
+.xai-mini p{font-size:11px;color:var(--gray-500);line-height:1.6}
+
+.quiz-launch{
+  width:100%;padding:12px;background:var(--indigo-500);color:#fff;
+  border:none;border-radius:var(--r-md);font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .15s;margin-top:4px;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.quiz-launch:hover{background:var(--indigo-700)}
+.quiz-launch .ti{font-size:16px}
+
+/* ════════════ QUIZ PAGE ════════════ */
+.quiz-page{padding:28px 32px;max-width:740px}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.quiz-top .qt-left{font-size:13px;color:var(--gray-500)}
+.quiz-top .qt-left strong{color:var(--gray-900)}
+.qt-irt-badge{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;padding:5px 12px;
+  background:var(--indigo-50);color:var(--indigo-700);
+  border-radius:20px;border:1px solid var(--indigo-100);
+}
+.qt-irt-badge .ti{font-size:14px}
+.quiz-prog{
+  display:flex;gap:6px;margin-bottom:24px;
+}
+.qp-step{height:4px;border-radius:2px;flex:1}
+.qp-step.done{background:var(--teal-500)}
+.qp-step.cur{background:var(--indigo-500)}
+.qp-step.todo{background:var(--gray-200)}
+
+.quiz-card{
+  background:#fff;border:1px solid var(--gray-100);border-radius:var(--r-xl);
+  padding:30px 28px;box-shadow:var(--sh-md);margin-bottom:20px;
+}
+.q-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--gray-400);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.q-label .ti{font-size:13px;color:var(--indigo-300)}
+.q-text{font-size:16px;font-weight:500;color:var(--gray-900);line-height:1.7;margin-bottom:22px}
+.q-opts{display:flex;flex-direction:column;gap:9px}
+.q-opt{
+  display:flex;align-items:center;gap:13px;
+  padding:13px 16px;border:1.5px solid var(--gray-200);border-radius:var(--r-md);
+  cursor:pointer;transition:all .15s;font-size:14px;color:var(--gray-700);
+  background:#fff;text-align:left;width:100%;
+}
+.q-opt:hover{border-color:var(--indigo-300);background:var(--indigo-50);color:var(--indigo-900)}
+.q-opt.sel{border-color:var(--indigo-500);background:var(--indigo-50);color:var(--indigo-900)}
+.q-opt.correct{border-color:var(--teal-500);background:var(--teal-50);color:var(--teal-700)}
+.q-opt.wrong{border-color:var(--red-600);background:var(--red-50);color:#991b1b}
+.q-opt .opt-num{
+  width:28px;height:28px;border-radius:50%;background:var(--gray-100);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;color:var(--gray-600);
+}
+.q-opt.sel .opt-num{background:var(--indigo-500);color:#fff}
+.q-opt.correct .opt-num{background:var(--teal-500);color:#fff}
+.q-opt.wrong .opt-num{background:var(--red-600);color:#fff}
+
+.xai-quiz{
+  display:flex;gap:9px;align-items:flex-start;
+  background:var(--amber-50);border:1px solid var(--amber-100);border-radius:var(--r-md);
+  padding:12px 14px;margin-top:14px;font-size:12px;color:var(--amber-600);line-height:1.65;
+}
+.xai-quiz .ti{font-size:16px;flex-shrink:0;margin-top:1px}
+
+.quiz-footer{display:flex;align-items:center;justify-content:space-between}
+.qf-hint{display:flex;align-items:center;gap:5px;
+  font-size:12px;color:var(--gray-400);cursor:pointer}
+.qf-hint .ti{font-size:15px;color:var(--indigo-300)}
+.qf-hint:hover{color:var(--indigo-500)}
+.q-submit{
+  display:flex;align-items:center;gap:7px;
+  padding:11px 24px;background:var(--indigo-500);color:#fff;
+  border:none;border-radius:var(--r-md);font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .15s;
+}
+.q-submit:hover{background:var(--indigo-700)}
+.q-submit:disabled{background:var(--gray-300);cursor:not-allowed}
+.q-submit .ti{font-size:16px}
+
+/* ════════════ MY PAGE ════════════ */
+.mypage{padding:28px 32px}
+
+.mp-hero{
+  background:#fff;border:1px solid var(--gray-100);border-radius:var(--r-xl);
+  padding:24px 28px;display:flex;gap:20px;align-items:center;
+  margin-bottom:24px;box-shadow:var(--sh-sm);
+}
+.mp-avatar{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--indigo-500),var(--teal-500));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.mp-info{flex:1}
+.mp-info h2{font-size:20px;font-weight:700;color:var(--gray-900);margin-bottom:2px}
+.mp-info .mp-role{font-size:13px;color:var(--gray-500);margin-bottom:10px}
+.mp-tags{display:flex;gap:6px;flex-wrap:wrap}
+.mp-tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;
+  display:flex;align-items:center;gap:4px}
+.mp-tag .ti{font-size:13px}
+.tag-indigo{background:var(--indigo-100);color:var(--indigo-700)}
+.tag-teal{background:var(--teal-50);color:var(--teal-700)}
+.tag-amber{background:var(--amber-100);color:var(--amber-600)}
+.tag-red{background:var(--red-100);color:var(--red-600)}
+.mp-big{text-align:right}
+.mp-big .mb-n{font-size:38px;font-weight:800;color:var(--indigo-500);line-height:1}
+.mp-big .mb-l{font-size:12px;color:var(--gray-400);margin-top:4px}
+
+/* mp stat row */
+.mp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.mps{
+  background:#fff;border:1px solid var(--gray-100);border-radius:var(--r-lg);
+  padding:16px 14px;text-align:center;box-shadow:var(--sh-sm);
+}
+.mps .mps-icon{font-size:22px;margin-bottom:6px}
+.mps .mps-n{font-size:22px;font-weight:800;color:var(--gray-900)}
+.mps .mps-l{font-size:11px;color:var(--gray-500);margin-top:3px}
+
+/* mp 2-col grid */
+.mp-g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.mp-g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.mp-card{
+  background:#fff;border:1px solid var(--gray-100);border-radius:var(--r-xl);
+  padding:20px 22px;box-shadow:var(--sh-sm);
+}
+.mp-card h3{
+  font-size:13px;font-weight:700;color:var(--gray-900);margin-bottom:16px;
+  display:flex;align-items:center;gap:7px;
+}
+.mp-card h3 .ti{font-size:16px;color:var(--indigo-500)}
+
+/* competency bars */
+.comp-row{margin-bottom:12px}
+.comp-row:last-child{margin-bottom:0}
+.comp-hdr{display:flex;justify-content:space-between;margin-bottom:5px}
+.comp-hdr .cn{font-size:12px;font-weight:600;color:var(--gray-700)}
+.comp-hdr .cs{font-size:12px;font-weight:800;color:var(--gray-900)}
+.comp-track{height:7px;background:var(--gray-100);border-radius:4px}
+.comp-fill{height:7px;border-radius:4px;transition:width .8s ease}
+.cf-hi{background:linear-gradient(90deg,var(--teal-500),var(--teal-300))}
+.cf-md{background:linear-gradient(90deg,var(--indigo-500),var(--indigo-300))}
+.cf-lo{background:linear-gradient(90deg,var(--amber-400),#fcd34d)}
+
+/* AI analysis */
+.ai-bubble{
+  background:var(--indigo-50);border:1px solid var(--indigo-100);border-radius:var(--r-md);
+  padding:14px 16px;margin-bottom:14px;font-size:13px;color:var(--indigo-900);line-height:1.75;
+}
+.rec-list{list-style:none}
+.rec-item{
+  display:flex;align-items:flex-start;gap:9px;
+  padding:8px 0;border-bottom:1px solid var(--gray-50);
+  font-size:12px;color:var(--gray-700);line-height:1.55;
+}
+.rec-item:last-child{border-bottom:none}
+.rec-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.rec-item strong{font-weight:700;color:var(--gray-900)}
+
+/* learning style */
+.ls-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.ls-item{background:var(--gray-50);border-radius:var(--r-md);padding:11px 13px}
+.ls-item .li-label{font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;
+  color:var(--gray-400);margin-bottom:3px}
+.ls-item .li-val{font-size:13px;font-weight:700;color:var(--gray-900);
+  display:flex;align-items:center;gap:5px}
+.ls-item .li-val .ti{font-size:15px;color:var(--indigo-400)}
+
+/* emotion chips */
+.emotion-wrap{border-top:1px solid var(--gray-100);padding-top:14px;margin-top:4px}
+.emotion-wrap .ew-label{font-size:12px;font-weight:700;color:var(--gray-700);
+  margin-bottom:9px;display:flex;align-items:center;gap:5px}
+.emotion-wrap .ew-label .ti{font-size:15px;color:var(--indigo-400)}
+.emotion-chips{display:flex;gap:6px;flex-wrap:wrap}
+.echip{
+  padding:6px 13px;border-radius:20px;font-size:12px;font-weight:600;
+  border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);
+  cursor:pointer;transition:all .15s;
+}
+.echip:hover{border-color:var(--indigo-300);color:var(--indigo-700);background:var(--indigo-50)}
+.echip.ec-on{background:var(--indigo-100);border-color:var(--indigo-400);color:var(--indigo-700)}
+
+/* spaced repetition */
+.sr-row{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 0;border-bottom:1px solid var(--gray-50);
+}
+.sr-row:last-child{border-bottom:none}
+.sr-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sr-concept{flex:1;font-size:12px;font-weight:600;color:var(--gray-800)}
+.sr-when{font-size:11px;color:var(--gray-500)}
+.sr-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:var(--gray-100);color:var(--gray-500)}
+
+/* activity calendar */
+.cal-grid{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.cal-day{width:17px;height:17px;border-radius:3px;background:var(--gray-100)}
+.cal-day.l1{background:#c5caf6}
+.cal-day.l2{background:var(--indigo-300)}
+.cal-day.l3{background:var(--indigo-500)}
+.cal-day.today{background:var(--teal-500);border-radius:50%}
+.cal-legend{display:flex;gap:12px;flex-wrap:wrap}
+.cal-legend span{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--gray-400)}
+.cal-legend .cl-dot{width:10px;height:10px;border-radius:2px}
+
+/* xai box */
+.xai-box{
+  background:var(--gray-50);border:1px dashed var(--gray-200);border-radius:var(--r-md);
+  padding:11px 13px;margin-top:12px;
+}
+.xai-box .xb-head{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--gray-400);margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.xai-box .xb-head .ti{font-size:12px}
+.xai-box p{font-size:11px;color:var(--gray-500);line-height:1.65}
+
+/* meta indicators */
+.meta-row{display:flex;align-items:center;justify-content:space-between;
+  padding:7px 0;border-bottom:1px solid var(--gray-50);font-size:12px}
+.meta-row:last-child{border-bottom:none}
+.meta-row .mr-k{color:var(--gray-600)}
+.meta-row .mr-v{font-weight:700;color:var(--gray-900)}
+.v-green{color:var(--teal-700) !important}
+.v-red{color:var(--red-600) !important}
+
+/* knowledge graph */
+.kg-wrap{
+  background:var(--gray-900);border-radius:var(--r-lg);padding:16px;
+  position:relative;overflow:hidden;
+}
+.kg-wrap .kg-t{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);
+  margin-bottom:12px;display:flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.5px}
+.kg-wrap .kg-t .ti{font-size:13px}
+.kg-nodes{position:relative;height:108px}
+.kg-n{
+  position:absolute;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;color:#fff;text-align:center;line-height:1.2;
+  cursor:pointer;transition:transform .2s;
+}
+.kg-n:hover{transform:scale(1.1)}
+.kn-d{background:var(--teal-500)}
+.kn-c{background:var(--indigo-500);box-shadow:0 0 14px rgba(74,84,212,.6)}
+.kn-f{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.kg-legend{display:flex;gap:12px;margin-top:10px}
+.kg-legend span{display:flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,.35)}
+.kg-legend .kl-dot{width:8px;height:8px;border-radius:50%}
+
+/* level card */
+.level-center{text-align:center;margin-bottom:16px}
+.level-center .lc-lv{font-size:40px;font-weight:800;color:var(--indigo-500);line-height:1}
+.level-center .lc-name{font-size:12px;color:var(--gray-500);margin-top:4px}
+.level-center .lc-bar{height:6px;background:var(--gray-100);border-radius:3px;margin:10px 0}
+.level-center .lc-fill{height:6px;background:linear-gradient(90deg,var(--indigo-500),var(--teal-500));border-radius:3px;width:62%}
+.level-center .lc-xp{font-size:11px;color:var(--gray-400)}
+.bloom-track-list{list-style:none}
+.btl-item{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px}
+.btl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.btl-item span{color:var(--gray-700)}
+.btl-item.btl-done span{color:var(--teal-700);font-weight:600}
+.btl-item.btl-cur span{color:var(--indigo-700);font-weight:700}
+.btl-item.btl-off{opacity:.4}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gray-200);border-radius:2px}
+
+/* responsive */
+@media(max-width:960px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .ch-grid{grid-template-columns:1fr 1fr}
+  .learn-wrap{grid-template-columns:1fr}
+  .learn-sidebar{display:none}
+  .mp-g2,.mp-g3{grid-template-columns:1fr}
+  .stats-row,.mp-stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<!-- ════ SIDEBAR ════ -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-badge"><i class="ti ti-brain"></i> AIDT</div>
+    <h1>심리학개론</h1>
+    <p>AI 디지털 교과서 · 2025</p>
+  </div>
+
+  <div class="sb-progress">
+    <div class="sp-top">
+      <span class="sp-label">전체 진도율</span>
+      <span class="sp-pct">42%</span>
+    </div>
+    <div class="sp-bar"><div class="sp-fill"></div></div>
+    <div class="sp-sub">3챕터 진행중 · 5챕터 남음</div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="nav-label">메인 메뉴</div>
+    <div class="nav-item active" id="nav-home" onclick="goPage('home')">
+      <i class="ti ti-home ni-icon"></i> 홈
+    </div>
+    <div class="nav-item" id="nav-learn" onclick="goPage('learn')">
+      <i class="ti ti-book-2 ni-icon"></i> 학습하기
+      <span class="ni-badge">진행중</span>
+    </div>
+    <div class="nav-item" id="nav-quiz" onclick="goPage('quiz')">
+      <i class="ti ti-pencil ni-icon"></i> 퀴즈
+    </div>
+    <div class="nav-item" id="nav-mypage" onclick="goPage('mypage')">
+      <i class="ti ti-user-circle ni-icon"></i> 마이페이지
+      <div class="ni-dot"></div>
+    </div>
+
+    <div class="nav-label">챕터 목록</div>
+    <div class="ch-item ch-done" onclick="goPage('learn')">
+      <div class="ch-num">1</div> 심리학이란?
+      <i class="ti ti-check ch-pct" style="color:var(--teal-300);font-size:13px"></i>
+    </div>
+    <div class="ch-item ch-done" onclick="goPage('learn')">
+      <div class="ch-num">2</div> 생물학적 기초
+      <i class="ti ti-check ch-pct" style="color:var(--teal-300);font-size:13px"></i>
+    </div>
+    <div class="ch-item ch-active" onclick="goPage('learn')">
+      <div class="ch-num">3</div> 발달심리학
+      <span class="ch-pct">45%</span>
+    </div>
+    <div class="ch-item ch-locked">
+      <div class="ch-num">4</div> 감각과 지각
+      <i class="ti ti-lock ch-pct" style="font-size:11px"></i>
+    </div>
+    <div class="ch-item ch-locked">
+      <div class="ch-num">5</div> 학습과 기억
+      <i class="ti ti-lock ch-pct" style="font-size:11px"></i>
+    </div>
+    <div class="ch-item ch-locked">
+      <div class="ch-num">6</div> 사회심리학
+      <i class="ti ti-lock ch-pct" style="font-size:11px"></i>
+    </div>
+    <div class="ch-item ch-locked">
+      <div class="ch-num">7</div> 이상심리학
+      <i class="ti ti-lock ch-pct" style="font-size:11px"></i>
+    </div>
+  </nav>
+
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-avatar">논솔</div>
+      <div class="sb-user-info">
+        <div class="sb-uname">논솔</div>
+        <div class="sb-urole">심리상담치료학과</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ════ TOPBAR ════ -->
+<header class="topbar">
+  <div class="tb-bread">
+    <i class="ti ti-home" style="font-size:14px;color:var(--gray-400)"></i>
+    <i class="ti ti-chevron-right" style="font-size:12px;color:var(--gray-300)"></i>
+    <span class="tb-current" id="bc-current">홈</span>
+  </div>
+  <div class="tb-right">
+    <div class="streak-pill"><i class="ti ti-flame"></i> 14일 연속</div>
+    <button class="tb-icon-btn" title="알림"><i class="ti ti-bell"></i></button>
+    <button class="tb-icon-btn" title="검색"><i class="ti ti-search"></i></button>
+    <button class="tb-btn" onclick="goPage('mypage')">
+      <i class="ti ti-user-circle"></i> 내 프로파일
+    </button>
+  </div>
+</header>
+
+<!-- ════ MAIN ════ -->
+<main class="main">
+
+<!-- ── HOME ── -->
+<div class="page active" id="page-home">
+
+  <div class="home-hero">
+    <div class="hero-top">
+      <div class="hero-text">
+        <div class="hero-greet">안녕하세요, 논솔님</div>
+        <h2>오늘도 심리학의 세계로<br>함께 떠나봐요</h2>
+        <p>3챕터 발달심리학 진행 중 · AI 코치가 맞춤 경로를 준비했어요</p>
+      </div>
+      <button class="hero-cta" onclick="goPage('learn')">
+        <i class="ti ti-player-play"></i> 이어서 학습하기
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="hs-n">42%</div><div class="hs-l">전체 진도율</div></div>
+      <div class="h-stat"><div class="hs-n">89점</div><div class="hs-l">퀴즈 평균</div></div>
+      <div class="h-stat"><div class="hs-n">14일</div><div class="hs-l">연속 학습</div></div>
+      <div class="h-stat"><div class="hs-n">Lv.4</div><div class="hs-l">현재 레벨</div></div>
+    </div>
+  </div>
+
+  <div class="home-body">
+
+    <!-- AI Coach -->
+    <div class="coach-card">
+      <div class="coach-icon"><i class="ti ti-robot" style="font-size:22px;color:#fff"></i></div>
+      <div class="coach-body" style="flex:1">
+        <h4><i class="ti ti-sparkles"></i> AI 학습 코치의 오늘 추천</h4>
+        <p>논솔님은 <strong>시각형 학습자</strong>예요. 어제 <strong>애착이론</strong> 퀴즈에서 오답이 있었으니 오늘은 볼비-에인스워스 비교 도식부터 복습하면 좋겠어요. 예상 소요 시간은 약 <strong>25분</strong>이에요.</p>
+        <div class="coach-actions">
+          <button class="ca-btn" onclick="goPage('learn')"><i class="ti ti-book-2"></i> 지금 학습하기</button>
+          <button class="ca-btn" onclick="goPage('quiz')"><i class="ti ti-pencil"></i> 약점 퀴즈 풀기</button>
+          <button class="ca-btn" onclick="goPage('mypage')"><i class="ti ti-map-2"></i> 지식 지도 보기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon si-indigo"><i class="ti ti-clock"></i></div>
+        <div class="stat-info"><div class="sv">3.2h</div><div class="sl">이번 주 학습</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-teal"><i class="ti ti-circle-check"></i></div>
+        <div class="stat-info"><div class="sv">22개</div><div class="sl">완료된 개념</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-amber"><i class="ti ti-refresh"></i></div>
+        <div class="stat-info"><div class="sv">7개</div><div class="sl">복습 예정</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-red"><i class="ti ti-alert-triangle"></i></div>
+        <div class="stat-info"><div class="sv">2개</div><div class="sl">약점 개념</div></div>
+      </div>
+    </div>
+
+    <!-- Chapter grid -->
+    <div class="sec-head">
+      <h3><i class="ti ti-books"></i> 챕터 진행 현황</h3>
+      <span class="see-all" onclick="goPage('learn')">모두 보기 <i class="ti ti-arrow-right"></i></span>
+    </div>
+    <div class="ch-grid">
+      <div class="chg-card" onclick="goPage('learn')">
+        <span class="chg-badge bd-done">완료</span>
+        <div class="chg-num">챕터 01</div>
+        <div class="chg-icon" style="background:var(--teal-50);color:var(--teal-700)"><i class="ti ti-brain"></i></div>
+        <div class="chg-title">심리학이란?</div>
+        <div class="chg-desc">정의 · 역사 · 주요 관점 · 연구방법</div>
+        <div class="chg-prog-bar"><div class="chg-prog-fill" style="width:100%;background:var(--teal-500)"></div></div>
+        <div class="chg-prog-label"><span>완료</span><span>100%</span></div>
+      </div>
+      <div class="chg-card" onclick="goPage('learn')">
+        <span class="chg-badge bd-done">완료</span>
+        <div class="chg-num">챕터 02</div>
+        <div class="chg-icon" style="background:var(--teal-50);color:var(--teal-700)"><i class="ti ti-dna"></i></div>
+        <div class="chg-title">생물학적 기초</div>
+        <div class="chg-desc">뇌와 신경계 · 유전과 행동</div>
+        <div class="chg-prog-bar"><div class="chg-prog-fill" style="width:100%;background:var(--teal-500)"></div></div>
+        <div class="chg-prog-label"><span>완료</span><span>100%</span></div>
+      </div>
+      <div class="chg-card current" onclick="goPage('learn')">
+        <span class="chg-badge bd-cur">진행중</span>
+        <div class="chg-num">챕터 03</div>
+        <div class="chg-icon" style="background:var(--indigo-100);color:var(--indigo-600)"><i class="ti ti-seeding"></i></div>
+        <div class="chg-title">발달심리학</div>
+        <div class="chg-desc">피아제 · 에릭슨 · 애착이론 · 도덕발달</div>
+        <div class="chg-prog-bar"><div class="chg-prog-fill" style="width:45%;background:var(--indigo-500)"></div></div>
+        <div class="chg-prog-label"><span>진행중</span><span>45%</span></div>
+      </div>
+      <div class="chg-card locked">
+        <span class="chg-badge bd-lock">잠금</span>
+        <div class="chg-num">챕터 04</div>
+        <div class="chg-icon" style="background:var(--gray-100);color:var(--gray-400)"><i class="ti ti-eye"></i></div>
+        <div class="chg-title">감각과 지각</div>
+        <div class="chg-desc">오감 · 지각의 원리 · 착각과 환각</div>
+        <div class="chg-prog-bar"><div class="chg-prog-fill" style="width:0%"></div></div>
+        <div class="chg-prog-label"><span>잠금</span><span>0%</span></div>
+      </div>
+      <div class="chg-card locked">
+        <span class="chg-badge bd-lock">잠금</span>
+        <div class="chg-num">챕터 05</div>
+        <div class="chg-icon" style="background:var(--gray-100);color:var(--gray-400)"><i class="ti ti-bulb"></i></div>
+        <div class="chg-title">학습과 기억</div>
+        <div class="chg-desc">조건형성 · 인지학습 · 기억 모델</div>
+        <div class="chg-prog-bar"><div class="chg-prog-fill" style="width:0%"></div></div>
+        <div class="chg-prog-label"><span>잠금</span><span>0%</span></div>
+      </div>
+      <div class="chg-card locked">
+        <span class="chg-badge bd-lock">잠금</span>
+        <div class="chg-num">챕터 06</div>
+        <div class="chg-icon" style="background:var(--gray-100);color:var(--gray-400)"><i class="ti ti-users"></i></div>
+        <div class="chg-title">사회심리학</div>
+        <div class="chg-desc">동조 · 편견 · 집단역학 · 설득</div>
+        <div class="chg-prog-bar"><div class="chg-prog-fill" style="width:0%"></div></div>
+        <div class="chg-prog-label"><span>잠금</span><span>0%</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── LEARN ── -->
+<div class="page" id="page-learn">
+  <div class="learn-wrap">
+    <div class="learn-main">
+
+      <div class="ch-hdr">
+        <div class="ch-eyebrow"><i class="ti ti-seeding"></i> 챕터 03 · 발달심리학</div>
+        <h1>인간은 어떻게 성장하는가</h1>
+        <div class="ch-meta">
+          <span class="cm-item"><i class="ti ti-clock"></i> 약 40분</span>
+          <span class="cm-item"><i class="ti ti-list"></i> 개념 8개</span>
+          <span class="cm-item"><i class="ti ti-pencil"></i> 퀴즈 10문제</span>
+        </div>
+      </div>
+
+      <!-- Bloom bar -->
+      <div class="bloom-bar">
+        <span class="bb-label">블룸 학습 경로</span>
+        <span class="bloom-step bs-done">기억</span>
+        <i class="ti ti-arrow-right bloom-arrow"></i>
+        <span class="bloom-step bs-done">이해</span>
+        <i class="ti ti-arrow-right bloom-arrow"></i>
+        <span class="bloom-step bs-cur">적용·분석</span>
+        <i class="ti ti-arrow-right bloom-arrow"></i>
+        <span class="bloom-step">평가·창조</span>
+      </div>
+
+      <!-- Concept 1 -->
+      <div class="concept-sec">
+        <h2><div class="cs-num">1</div> 피아제의 인지발달 이론</h2>
+        <div class="concept-card">
+          <p>장 피아제(Jean Piaget)는 아동이 환경과 능동적으로 상호작용하며 스스로 지식을 구성한다고 보았습니다. 이를 <span class="term" title="개인이 경험을 통해 능동적으로 지식을 구성한다는 관점">구성주의(Constructivism)</span>라 합니다.</p>
+          <div class="key-box">
+            <strong><i class="ti ti-key" style="font-size:13px"></i> 핵심 개념:</strong> <strong>동화(Assimilation)</strong>는 기존 도식으로 새 경험을 해석하는 것, <strong>조절(Accommodation)</strong>은 새 경험에 맞춰 도식 자체를 수정하는 것입니다. 이 두 과정의 균형이 <strong>평형화(Equilibration)</strong>입니다.
+          </div>
+          <div class="stage-grid">
+            <div class="stage st-indigo">
+              <div class="st-title">① 감각운동기 (0~2세)</div>
+              <div class="st-desc">감각·운동으로 세계 탐색. <strong>대상영속성</strong> 획득이 핵심.</div>
+            </div>
+            <div class="stage st-teal">
+              <div class="st-title">② 전조작기 (2~7세)</div>
+              <div class="st-desc">상징적 사고 가능. <strong>자기중심성</strong> 강함, 보존개념 미발달.</div>
+            </div>
+            <div class="stage st-amber">
+              <div class="st-title">③ 구체적 조작기 (7~11세)</div>
+              <div class="st-desc"><strong>보존개념</strong> 획득. 논리적 사고는 가능하나 구체 대상에 한정.</div>
+            </div>
+            <div class="stage st-red">
+              <div class="st-title">④ 형식적 조작기 (12세~)</div>
+              <div class="st-desc">추상·가설적 사고 가능. <strong>가설연역적 추론</strong> 발달.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concept 2 -->
+      <div class="concept-sec">
+        <h2><div class="cs-num">2</div> 에릭슨의 심리사회적 발달</h2>
+        <div class="concept-card">
+          <p>에릭 에릭슨(Erik Erikson)은 발달이 출생부터 죽음까지 전 생애에 걸쳐 이루어진다고 주장했습니다. 각 단계에는 해결해야 할 <span class="term" title="각 발달 단계에서 맞닥뜨리는 심리사회적 도전으로, 성공적 해결 시 덕목(virtue)을 얻음">심리사회적 위기(Psychosocial Crisis)</span>가 있습니다.</p>
+          <div class="key-box">
+            <strong><i class="ti ti-arrows-diff" style="font-size:13px"></i> 피아제 vs 에릭슨:</strong> 피아제는 <strong>인지(사고)</strong> 발달에, 에릭슨은 <strong>자아(ego)와 사회관계</strong>의 발달에 초점을 맞췄습니다. 두 이론 모두 단계적·순서적 발달을 전제합니다.
+          </div>
+          <p>청소년기(12~18세)의 5단계는 <strong>자아정체감 대 역할혼미</strong>로, "나는 누구인가?"에 대한 일관된 답을 찾아가는 것이 핵심 과업입니다.</p>
+        </div>
+      </div>
+
+      <!-- Concept 3 -->
+      <div class="concept-sec">
+        <h2><div class="cs-num">3</div> 볼비와 에인스워스의 애착이론</h2>
+        <div class="concept-card">
+          <p>존 볼비(John Bowlby)는 애착을 <strong>생존을 위한 진화적 기제</strong>로 설명했으며, 메리 에인스워스(Mary Ainsworth)는 낯선 상황 실험(Strange Situation)으로 애착 유형을 분류했습니다.</p>
+          <div class="key-box warn-box">
+            <strong><i class="ti ti-alert-triangle" style="font-size:13px"></i> 논솔님 약점 개념:</strong> 최근 퀴즈에서 안정·불안정 애착 구분 오답률이 높았어요. 아래를 주의 깊게 보세요.
+          </div>
+          <div class="stage-grid">
+            <div class="stage st-teal">
+              <div class="st-title"><i class="ti ti-check"></i> 안정 애착 (Secure)</div>
+              <div class="st-desc">양육자를 안전기지로 탐색. 분리 시 불안하나 재결합 시 쉽게 위로됨.</div>
+            </div>
+            <div class="stage st-indigo">
+              <div class="st-title"><i class="ti ti-mood-sad"></i> 불안-저항 (Anxious-Resistant)</div>
+              <div class="st-desc">분리 시 극도 불안. 재결합 시 화내며 위로를 거부. 양육자 비일관적.</div>
+            </div>
+            <div class="stage st-amber">
+              <div class="st-title"><i class="ti ti-ban"></i> 불안-회피 (Anxious-Avoidant)</div>
+              <div class="st-desc">분리 시 무관심. 재결합 시 양육자 회피. 정서 억압 경향.</div>
+            </div>
+            <div class="stage st-red">
+              <div class="st-title"><i class="ti ti-question-mark"></i> 혼란 (Disorganized)</div>
+              <div class="st-desc">비일관적 반응. 양육자가 두려움의 원천일 때 발생.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- learn sidebar -->
+    <aside class="learn-sidebar">
+
+      <div class="ls-sec">
+        <div class="ls-sec-title"><i class="ti ti-robot"></i> AI 학습 도우미</div>
+        <div class="ai-hint-box">
+          <div class="ahb-head"><i class="ti ti-sparkles"></i> 코치 메시지</div>
+          <p>피아제 이론을 공부 중이군요! 시각형 학습자인 논솔님을 위해 도식 중심 설명을 준비했어요.</p>
+        </div>
+        <button class="assist-btn"><i class="ti ti-message-question"></i> 더 쉽게 설명해줘</button>
+        <button class="assist-btn"><i class="ti ti-list-check"></i> 핵심 요약 보기</button>
+        <button class="assist-btn"><i class="ti ti-link"></i> 실생활 예시 들어줘</button>
+        <button class="assist-btn"><i class="ti ti-arrows-diff"></i> 개념 비교해줘</button>
+        <button class="assist-btn"><i class="ti ti-help-circle"></i> 소크라테스식 질문 받기</button>
+      </div>
+
+      <div class="ls-sec">
+        <div class="ls-sec-title"><i class="ti ti-chart-bar"></i> 내 이해도 (BKT)</div>
+        <div class="meter-row">
+          <div class="mr-label"><span>피아제 이론</span><span>78%</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:78%"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="mr-label"><span>에릭슨 이론</span><span>65%</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:65%"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="mr-label"><span>애착이론</span><span style="color:var(--amber-600)">42% ⚠</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:42%;background:linear-gradient(90deg,var(--amber-400),#fcd34d)"></div></div>
+        </div>
+        <div class="xai-mini">
+          <div class="xm-label"><i class="ti ti-info-circle"></i> XAI 설명</div>
+          <p>애착이론 퀴즈 3회 중 오답 2회 + 체류시간 평균 30% 짧음 → BKT 숙달도 낮음 판정</p>
+        </div>
+      </div>
+
+      <button class="quiz-launch" onclick="goPage('quiz')">
+        <i class="ti ti-pencil"></i> 지금 퀴즈 풀기
+      </button>
+
+      <div class="ls-sec" style="margin-top:18px">
+        <div class="ls-sec-title"><i class="ti ti-lock"></i> 다음 학습</div>
+        <div style="font-size:12px;color:var(--gray-500);line-height:1.7">
+          <strong style="color:var(--gray-700)">4챕터: 감각과 지각</strong><br>
+          <span style="color:var(--gray-400)">3챕터 80% 완료 시 잠금 해제</span>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- ── QUIZ ── -->
+<div class="page" id="page-quiz">
+  <div class="quiz-page">
+
+    <div class="quiz-top">
+      <div class="qt-left">3챕터 발달심리학 · 문제 <strong>2</strong> / 5</div>
+      <div class="qt-irt-badge"><i class="ti ti-adjustments"></i> AI 맞춤 난이도 · IRT 적용</div>
+    </div>
+
+    <div class="quiz-prog">
+      <div class="qp-step done"></div>
+      <div class="qp-step cur"></div>
+      <div class="qp-step todo"></div>
+      <div class="qp-step todo"></div>
+      <div class="qp-step todo"></div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="q-label"><i class="ti ti-pencil"></i> 문제 02</div>
+      <div class="q-text">에인스워스(Ainsworth)의 낯선 상황 실험에서, 양육자가 자리를 비울 때 극도로 불안해하며 돌아왔을 때 위로를 거부하면서도 달라붙는 행동을 보이는 애착 유형은 무엇인가요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="pickOpt(this,false)">
+          <div class="opt-num">①</div> 안정 애착 (Secure Attachment)
+        </button>
+        <button class="q-opt" onclick="pickOpt(this,true)">
+          <div class="opt-num">②</div> 불안-저항 애착 (Anxious-Resistant Attachment)
+        </button>
+        <button class="q-opt" onclick="pickOpt(this,false)">
+          <div class="opt-num">③</div> 불안-회피 애착 (Anxious-Avoidant Attachment)
+        </button>
+        <button class="q-opt" onclick="pickOpt(this,false)">
+          <div class="opt-num">④</div> 혼란 애착 (Disorganized Attachment)
+        </button>
+      </div>
+      <div class="xai-quiz">
+        <i class="ti ti-bulb"></i>
+        <span><strong>이 문제가 출제된 이유:</strong> 최근 '불안-저항'과 '불안-회피'를 혼동하는 패턴이 감지됐어요. IRT θ = −0.3 (보통 이하) → 이 난이도로 집중 훈련합니다.</span>
+      </div>
+    </div>
+
+    <div class="quiz-footer">
+      <div class="qf-hint"><i class="ti ti-help-circle"></i> 힌트 요청 (BKT 점수에 소폭 반영)</div>
+      <button class="q-submit" id="qSubmit" onclick="submitQ()" disabled>
+        <i class="ti ti-check"></i> 정답 제출
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── MY PAGE ── -->
+<div class="page" id="page-mypage">
+  <div class="mypage">
+
+    <!-- profile hero -->
+    <div class="mp-hero">
+      <div class="mp-avatar">논솔</div>
+      <div class="mp-info">
+        <h2>논솔</h2>
+        <p class="mp-role">심리상담치료학과 · 심리학개론 수강 중</p>
+        <div class="mp-tags">
+          <span class="mp-tag tag-indigo"><i class="ti ti-eye"></i> 시각형 학습자</span>
+          <span class="mp-tag tag-teal"><i class="ti ti-search"></i> 탐구형 성향</span>
+          <span class="mp-tag tag-amber"><i class="ti ti-moon"></i> 야간 집중형</span>
+          <span class="mp-tag tag-red"><i class="ti ti-refresh"></i> 3일 복습 주기</span>
+        </div>
+      </div>
+      <div class="mp-big">
+        <div class="mb-n">42%</div>
+        <div class="mb-l">전체 진도율</div>
+      </div>
+    </div>
+
+    <!-- stat row -->
+    <div class="mp-stats">
+      <div class="mps">
+        <div class="mps-icon"><i class="ti ti-flame" style="color:var(--amber-400)"></i></div>
+        <div class="mps-n">14일</div><div class="mps-l">연속 학습</div>
+      </div>
+      <div class="mps">
+        <div class="mps-icon"><i class="ti ti-star" style="color:var(--amber-400)"></i></div>
+        <div class="mps-n">89점</div><div class="mps-l">퀴즈 평균</div>
+      </div>
+      <div class="mps">
+        <div class="mps-icon"><i class="ti ti-clock" style="color:var(--indigo-400)"></i></div>
+        <div class="mps-n">3.2h</div><div class="mps-l">이번 주 학습</div>
+      </div>
+      <div class="mps">
+        <div class="mps-icon"><i class="ti ti-award" style="color:var(--indigo-400)"></i></div>
+        <div class="mps-n">Lv.4</div><div class="mps-l">현재 레벨</div>
+      </div>
+    </div>
+
+    <!-- 2-col -->
+    <div class="mp-g2">
+
+      <!-- competency -->
+      <div class="mp-card">
+        <h3><i class="ti ti-chart-radar"></i> 영역별 역량 지도 (BKT 기반)</h3>
+        <div class="comp-row"><div class="comp-hdr"><span class="cn">심리학 기초 개념</span><span class="cs">95</span></div><div class="comp-track"><div class="comp-fill cf-hi" style="width:95%"></div></div></div>
+        <div class="comp-row"><div class="comp-hdr"><span class="cn">생물학적 기초</span><span class="cs">82</span></div><div class="comp-track"><div class="comp-fill cf-hi" style="width:82%"></div></div></div>
+        <div class="comp-row"><div class="comp-hdr"><span class="cn">피아제 인지발달</span><span class="cs">78</span></div><div class="comp-track"><div class="comp-fill cf-md" style="width:78%"></div></div></div>
+        <div class="comp-row"><div class="comp-hdr"><span class="cn">에릭슨 발달 단계</span><span class="cs">65</span></div><div class="comp-track"><div class="comp-fill cf-md" style="width:65%"></div></div></div>
+        <div class="comp-row"><div class="comp-hdr"><span class="cn">애착이론</span><span class="cs" style="color:var(--amber-600)">42</span></div><div class="comp-track"><div class="comp-fill cf-lo" style="width:42%"></div></div></div>
+        <div class="comp-row"><div class="comp-hdr"><span class="cn">도덕성 발달</span><span class="cs" style="color:var(--gray-400)">—</span></div><div class="comp-track"><div class="comp-fill" style="width:5%;background:var(--gray-200)"></div></div></div>
+        <div class="xai-box" style="margin-top:14px">
+          <div class="xb-head"><i class="ti ti-info-circle"></i> XAI 판단 근거</div>
+          <p>애착이론 42점 이유: 퀴즈 오답 2/3회 + 평균보다 체류시간 30% 짧음 → BKT 숙달도 낮음 판정</p>
+        </div>
+      </div>
+
+      <!-- AI analysis -->
+      <div class="mp-card">
+        <h3><i class="ti ti-robot"></i> AI 학습 코치 심층 분석</h3>
+        <div class="ai-bubble">논솔님은 <strong>개념 간 연결을 잘 하는 강점</strong>이 있어요. 특히 이론을 실생활 사례와 연결할 때 이해도가 높아져요. 피아제와 에릭슨을 비교 구도로 접근하면 두 이론 모두 빠르게 정리될 거예요.</div>
+        <ul class="rec-list">
+          <li class="rec-item"><div class="rec-dot" style="background:var(--red-600)"></div><div><strong>오늘:</strong> 애착이론 유형 비교 도식 복습 (15분)</div></li>
+          <li class="rec-item"><div class="rec-dot" style="background:var(--indigo-500)"></div><div><strong>내일:</strong> 에릭슨 8단계 암기 카드 (20분)</div></li>
+          <li class="rec-item"><div class="rec-dot" style="background:var(--amber-400)"></div><div><strong>이번 주:</strong> 피아제 보존개념 실험 영상 + 퀴즈</div></li>
+          <li class="rec-item"><div class="rec-dot" style="background:var(--teal-500)"></div><div><strong>약점 보완:</strong> 볼비-에인스워스 차이점 집중 학습</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2-col row 2 -->
+    <div class="mp-g2">
+
+      <!-- learning style -->
+      <div class="mp-card">
+        <h3><i class="ti ti-target"></i> 초개인화 학습 스타일 프로파일</h3>
+        <div class="ls-grid">
+          <div class="ls-item"><div class="li-label">정보처리 방식</div><div class="li-val"><i class="ti ti-eye"></i> 시각형</div></div>
+          <div class="ls-item"><div class="li-label">학습 리듬</div><div class="li-val"><i class="ti ti-moon"></i> 야간 집중형</div></div>
+          <div class="ls-item"><div class="li-label">선호 콘텐츠</div><div class="li-val"><i class="ti ti-table"></i> 도식·비교표</div></div>
+          <div class="ls-item"><div class="li-label">복습 주기</div><div class="li-val"><i class="ti ti-refresh"></i> 3일 간격</div></div>
+          <div class="ls-item"><div class="li-label">평균 집중 시간</div><div class="li-val"><i class="ti ti-clock"></i> 23분</div></div>
+          <div class="ls-item"><div class="li-label">학습 성향</div><div class="li-val"><i class="ti ti-search"></i> 탐구형</div></div>
+        </div>
+        <div class="emotion-wrap">
+          <div class="ew-label"><i class="ti ti-mood-smile"></i> 오늘의 학습 감정 체크</div>
+          <div class="emotion-chips">
+            <span class="echip ec-on" onclick="togChip(this)">집중돼요 🎯</span>
+            <span class="echip" onclick="togChip(this)">피곤해요 😴</span>
+            <span class="echip" onclick="togChip(this)">호기심 생겨요 🤔</span>
+            <span class="echip" onclick="togChip(this)">어려워요 😅</span>
+            <span class="echip" onclick="togChip(this)">자신 있어요 💪</span>
+          </div>
+          <div class="xai-box" style="margin-top:10px">
+            <div class="xb-head"><i class="ti ti-info-circle"></i> 피어슨 모델 기반</div>
+            <p>오늘 '집중' 상태 → AI가 심화 학습을 우선 추천합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- spaced repetition -->
+      <div class="mp-card">
+        <h3><i class="ti ti-calendar-stats"></i> 분산 반복 학습 스케줄</h3>
+        <div class="sr-row"><div class="sr-dot" style="background:var(--red-600)"></div><div class="sr-concept">애착이론 유형 분류</div><div class="sr-when">오늘</div><div class="sr-badge" style="background:var(--red-100);color:var(--red-600)">복습</div></div>
+        <div class="sr-row"><div class="sr-dot" style="background:var(--amber-400)"></div><div class="sr-concept">에릭슨 심리사회 5단계</div><div class="sr-when">내일</div><div class="sr-badge" style="background:var(--amber-100);color:var(--amber-600)">1회차</div></div>
+        <div class="sr-row"><div class="sr-dot" style="background:var(--indigo-300)"></div><div class="sr-concept">피아제 보존개념</div><div class="sr-when">3일 후</div><div class="sr-badge">2회차</div></div>
+        <div class="sr-row"><div class="sr-dot" style="background:var(--teal-500)"></div><div class="sr-concept">심리학 연구방법론</div><div class="sr-when">7일 후</div><div class="sr-badge" style="background:var(--teal-50);color:var(--teal-700)">3회차</div></div>
+        <div class="sr-row"><div class="sr-dot" style="background:var(--gray-300)"></div><div class="sr-concept">뉴런과 시냅스</div><div class="sr-when">14일 후</div><div class="sr-badge">4회차</div></div>
+
+        <div style="border-top:1px solid var(--gray-100);margin-top:14px;padding-top:14px">
+          <div style="font-size:12px;font-weight:700;color:var(--gray-700);margin-bottom:8px;display:flex;align-items:center;gap:5px">
+            <i class="ti ti-calendar" style="font-size:15px;color:var(--indigo-400)"></i> 이번 달 학습 활동
+          </div>
+          <div class="cal-grid">
+            <div class="cal-day l3"></div><div class="cal-day l2"></div><div class="cal-day l3"></div><div class="cal-day l1"></div><div class="cal-day l3"></div><div class="cal-day l2"></div><div class="cal-day l3"></div>
+            <div class="cal-day l2"></div><div class="cal-day l3"></div><div class="cal-day l3"></div><div class="cal-day l1"></div><div class="cal-day l2"></div><div class="cal-day l3"></div><div class="cal-day l2"></div>
+            <div class="cal-day l3"></div><div class="cal-day l2"></div><div class="cal-day l3"></div><div class="cal-day l1"></div><div class="cal-day l3"></div><div class="cal-day l2"></div><div class="cal-day today"></div>
+          </div>
+          <div class="cal-legend">
+            <span><div class="cl-dot" style="background:#c5caf6"></div>1~2회</span>
+            <span><div class="cl-dot" style="background:var(--indigo-500)"></div>3회+</span>
+            <span><div class="cl-dot" style="background:var(--teal-500);border-radius:50%"></div>오늘</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-col bottom -->
+    <div class="mp-g3">
+
+      <!-- knowledge graph -->
+      <div class="mp-card" style="padding:16px">
+        <h3 style="font-size:12px"><i class="ti ti-topology-star"></i> 지식 그래프</h3>
+        <div class="kg-wrap">
+          <div class="kg-t"><i class="ti ti-map-2"></i> 내 현재 위치</div>
+          <div class="kg-nodes">
+            <div class="kg-n kn-d" style="width:42px;height:42px;left:4px;top:32px">심리학<br>기초</div>
+            <div class="kg-n kn-d" style="width:36px;height:36px;left:58px;top:10px">뉴런</div>
+            <div class="kg-n kn-d" style="width:36px;height:36px;left:58px;top:58px">뇌구조</div>
+            <div class="kg-n kn-c" style="width:48px;height:48px;left:112px;top:30px">발달<br>심리</div>
+            <div class="kg-n kn-f" style="width:34px;height:34px;left:178px;top:8px">감각<br>지각</div>
+            <div class="kg-n kn-f" style="width:34px;height:34px;left:178px;top:60px">학습<br>기억</div>
+            <div class="kg-n kn-f" style="width:34px;height:34px;left:232px;top:34px">사회<br>심리</div>
+          </div>
+          <div class="kg-legend">
+            <span><div class="kl-dot" style="background:var(--teal-500)"></div>완료</span>
+            <span><div class="kl-dot" style="background:var(--indigo-500)"></div>현재</span>
+            <span><div class="kl-dot" style="background:rgba(255,255,255,.3)"></div>예정</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- metacognition -->
+      <div class="mp-card">
+        <h3><i class="ti ti-brain"></i> 메타인지 지표</h3>
+        <div class="meta-row"><span class="mr-k">자기점검 빈도</span><span class="mr-v">높음 ↑</span></div>
+        <div class="meta-row"><span class="mr-k">힌트 요청 빈도</span><span class="mr-v v-green">낮음 ✓</span></div>
+        <div class="meta-row"><span class="mr-k">재시도 횟수</span><span class="mr-v">평균 1.4회</span></div>
+        <div class="meta-row"><span class="mr-k">AI 의존도</span><span class="mr-v v-green">적정 ✓</span></div>
+        <div class="meta-row"><span class="mr-k">메타인지 게으름</span><span class="mr-v v-green">감지 안됨 ✓</span></div>
+        <div class="xai-box">
+          <div class="xb-head"><i class="ti ti-alert-triangle"></i> 경고 기준</div>
+          <p>AI 과의존 시 알림 발송. 자기 학습 비율 70% 이상 유지 목표.</p>
+        </div>
+      </div>
+
+      <!-- bloom level -->
+      <div class="mp-card">
+        <h3><i class="ti ti-award"></i> 역량 레벨 · 블룸 트랙</h3>
+        <div class="level-center">
+          <div class="lc-lv">Lv.4</div>
+          <div class="lc-name">발달심리학 — 적용·분석 단계</div>
+          <div class="lc-bar"><div class="lc-fill"></div></div>
+          <div class="lc-xp">62 / 100 XP → Lv.5</div>
+        </div>
+        <ul class="bloom-track-list">
+          <li class="btl-item btl-done"><div class="btl-dot" style="background:var(--teal-500)"></div><span>기억 (Remember) · 완료</span></li>
+          <li class="btl-item btl-done"><div class="btl-dot" style="background:var(--teal-500)"></div><span>이해 (Understand) · 완료</span></li>
+          <li class="btl-item btl-cur"><div class="btl-dot" style="background:var(--indigo-500)"></div><span>적용·분석 · 진행 중</span></li>
+          <li class="btl-item btl-off"><div class="btl-dot" style="background:var(--gray-300)"></div><span>평가·창조 · 잠금</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+const PAGES=['home','learn','quiz','mypage'];
+const BC={'home':'홈','learn':'학습하기 — 3챕터 발달심리학','quiz':'퀴즈 — 발달심리학 (2/5)','mypage':'마이페이지 — 학습 프로파일'};
+
+function goPage(name){
+  PAGES.forEach(p=>{
+    document.getElementById('page-'+p).classList.remove('active');
+    const n=document.getElementById('nav-'+p);
+    if(n) n.classList.remove('active');
+  });
+  document.getElementById('page-'+name).classList.add('active');
+  const nav=document.getElementById('nav-'+name);
+  if(nav) nav.classList.add('active');
+  document.getElementById('bc-current').textContent=BC[name]||name;
+  document.querySelector('.main').scrollTop=0;
+}
+
+let isCorrect=null;
+function pickOpt(el,correct){
+  document.querySelectorAll('.q-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  isCorrect=correct;
+  document.getElementById('qSubmit').disabled=false;
+}
+function submitQ(){
+  const opts=document.querySelectorAll('.q-opt');
+  opts.forEach(o=>{
+    o.disabled=true;
+    if(o.classList.contains('sel')){
+      o.classList.remove('sel');
+      o.classList.add(isCorrect?'correct':'wrong');
+    }
+    if(o.textContent.includes('불안-저항')) o.classList.add('correct');
+  });
+  const btn=document.getElementById('qSubmit');
+  btn.textContent=isCorrect?'✓ 정답! 다음 문제 →':'다시 시도 →';
+  btn.style.background=isCorrect?'var(--teal-500)':'var(--red-600)';
+}
+function togChip(el){ el.classList.toggle('ec-on'); }
+
+// animate progress bars on mypage open
+const origGoPage=goPage;
+window.goPage=function(name){
+  origGoPage(name);
+  if(name==='mypage'){
+    setTimeout(()=>{
+      document.querySelectorAll('.comp-fill,.meter-fill').forEach(el=>{
+        const w=el.style.width; el.style.width='0%';
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.style.width=w; }));
+      });
+    },50);
+  }
+};
+</script>
+</body>
+</html>
